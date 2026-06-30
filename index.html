@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="G&amp;G Landscaping – Professional landscaping, lawn care, garden design, interlock, sodding &amp; maintenance in Barrie, Ontario. Call 705-796-8324.">
+  <title>G&amp;G Landscaping | Barrie, ON – Professional Outdoor Design &amp; Care</title>
+  <!-- Google Fonts: Playfair Display (display) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1a2421;
+      color: #e2e8e0;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== COLOR TOKENS ===== */
+    :root {
+      --slate-900: #1a2421;
+      --slate-800: #1f2b27;
+      --slate-700: #2a3a34;
+      --slate-600: #3a4e46;
+      --sage-400: #9aaa7a;
+      --sage-500: #8a9a5b;
+      --sage-600: #6f8248;
+      --sage-300: #b2c49a;
+      --cream: #f0efe4;
+      --white: #fafaf9;
+      --accent-gold: #d4b872;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.3);
+      --shadow-md: 0 4px 20px rgba(0,0,0,.4);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,.5);
+      --radius: 12px;
+      --max-w: 1200px;
+      --transition: .3s ease;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--white);
+    }
+    h1 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); }
+    h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
+    h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); }
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: .85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--sage-500);
+      margin-bottom: .5rem;
+    }
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    section { padding: 5rem 0; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: .95rem;
+      padding: .85rem 2rem;
+      border-radius: 50px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      letter-spacing: .3px;
+    }
+    .btn-primary {
+      background: var(--sage-500);
+      color: var(--slate-900);
+      border-color: var(--sage-500);
+    }
+    .btn-primary:hover {
+      background: var(--sage-600);
+      border-color: var(--sage-600);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(138,154,91,.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border-color: var(--white);
+    }
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--slate-900);
+      transform: translateY(-2px);
+    }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(26,36,33,.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(138,154,91,.15);
+      padding: 0 1.5rem;
+      transition: var(--transition);
+    }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .nav-logo i { color: var(--sage-500); font-size: 1.3rem; }
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-links a {
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--cream);
+      position: relative;
+      transition: var(--transition);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--sage-500);
+      transition: var(--transition);
+    }
+    .nav-links a:hover { color: var(--sage-400); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--sage-500);
+      color: var(--slate-900) !important;
+      padding: .5rem 1.25rem;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .nav-cta:hover { background: var(--sage-400) !important; transform: translateY(-1px); }
+    .nav-cta::after { display: none !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px; height: 2.5px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--slate-900) 0%, var(--slate-800) 50%, #1b2f28 100%);
+      padding-top: 70px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 80%, rgba(138,154,91,.12) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 90% 20%, rgba(212,184,114,.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(138,154,91,.15);
+      border: 1px solid rgba(138,154,91,.25);
+      padding: .4rem 1rem;
+      border-radius: 50px;
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--sage-300);
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge i { font-size: .7rem; }
+    .hero h1 {
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 span {
+      color: var(--sage-500);
+      font-style: italic;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #b8c4b0;
+      max-width: 540px;
+      margin-bottom: 2rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-image-card {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: linear-gradient(145deg, var(--slate-700), var(--slate-600));
+      border: 1px solid rgba(138,154,91,.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-image-card .placeholder-icon {
+      font-size: 5rem;
+      color: var(--sage-500);
+      opacity: .5;
+    }
+    .hero-image-card .placeholder-text {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 0; right: 0;
+      text-align: center;
+      font-size: .85rem;
+      color: var(--sage-300);
+      opacity: .6;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(138,154,91,.15);
+    }
+    .hero-stat h4 { font-family: 'Inter', sans-serif; font-size: 1.8rem; color: var(--sage-500); }
+    .hero-stat p { font-size: .85rem; color: #9bac98; margin: 0; }
+
+    /* ===== SERVICES ===== */
+    .services {
+      background: var(--slate-800);
+    }
+    .services-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .services-header p {
+      max-width: 580px;
+      margin: 1rem auto 0;
+      color: #b0bcac;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--slate-700);
+      border: 1px solid rgba(138,154,91,.12);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--sage-500);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(138,154,91,.3);
+      box-shadow: var(--shadow-md);
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 56px; height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      background: rgba(138,154,91,.12);
+      color: var(--sage-400);
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+      transition: var(--transition);
+    }
+    .service-card:hover .service-icon {
+      background: var(--sage-500);
+      color: var(--slate-900);
+    }
+    .service-card h3 { margin-bottom: .6rem; }
+    .service-card p {
+      color: #b0bcac;
+      font-size: .92rem;
+    }
+    .service-card .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      margin-top: 1rem;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--sage-500);
+      transition: var(--transition);
+    }
+    .service-card .service-link i { font-size: .75rem; transition: var(--transition); }
+    .service-card:hover .service-link i { transform: translateX(4px); }
+
+    /* ===== ABOUT ===== */
+    .about {
+      background: var(--slate-900);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-image-card {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: linear-gradient(145deg, var(--slate-700), var(--slate-600));
+      border: 1px solid rgba(138,154,91,.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .about-image-card .placeholder-icon {
+      font-size: 4rem;
+      color: var(--sage-500);
+      opacity: .4;
+      margin-bottom: .75rem;
+    }
+    .about-image-card .placeholder-text {
+      font-size: .85rem;
+      color: var(--sage-300);
+      opacity: .5;
+    }
+    .about-text h2 { margin-bottom: 1rem; }
+    .about-text p {
+      color: #b0bcac;
+      margin-bottom: 1.2rem;
+    }
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .about-feature {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      font-size: .92rem;
+      color: #c8d4c0;
+    }
+    .about-feature i {
+      color: var(--sage-500);
+      font-size: .9rem;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials {
+      background: var(--slate-800);
+    }
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .testimonials-header p {
+      max-width: 580px;
+      margin: .75rem auto 0;
+      color: #b0bcac;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .testimonial-card {
+      background: var(--slate-700);
+      border: 1px solid rgba(138,154,91,.1);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: var(--transition);
+    }
+    .testimonial-card:hover {
+      border-color: rgba(138,154,91,.25);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+    .testimonial-stars { color: var(--accent-gold); font-size: .9rem; margin-bottom: 1rem; }
+    .testimonial-card p {
+      color: #c8d4c0;
+      font-style: italic;
+      font-size: .92rem;
+      margin-bottom: 1.25rem;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .testimonial-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--sage-500);
+      color: var(--slate-900);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: .85rem;
+    }
+    .testimonial-author-info strong {
+      display: block;
+      font-size: .9rem;
+      color: var(--white);
+    }
+    .testimonial-author-info span {
+      font-size: .8rem;
+      color: #9bac98;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      background: var(--slate-900);
+      position: relative;
+    }
+    .contact::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(138,154,91,.3), transparent);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .contact-info h2 { margin-bottom: 1rem; }
+    .contact-info > p {
+      color: #b0bcac;
+      margin-bottom: 2rem;
+    }
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .contact-item-icon {
+      width: 44px; height: 44px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(138,154,91,.1);
+      color: var(--sage-400);
+      font-size: 1rem;
+    }
+    .contact-item h4 { font-family: 'Inter', sans-serif; font-size: .9rem; font-weight: 600; margin-bottom: .15rem; }
+    .contact-item p, .contact-item a {
+      color: #b0bcac;
+      font-size: .92rem;
+    }
+    .contact-item a:hover { color: var(--sage-400); }
+
+    .contact-form-card {
+      background: var(--slate-700);
+      border: 1px solid rgba(138,154,91,.12);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+    }
+    .contact-form-card h3 { margin-bottom: .5rem; }
+    .contact-form-card p {
+      color: #b0bcac;
+      font-size: .9rem;
+      margin-bottom: 1.75rem;
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block;
+      font-size: .85rem;
+      font-weight: 500;
+      color: #c8d4c0;
+      margin-bottom: .4rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: .8rem 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(138,154,91,.2);
+      background: var(--slate-800);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: .92rem;
+      transition: var(--transition);
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--sage-500);
+      box-shadow: 0 0 0 3px rgba(138,154,91,.15);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+    .form-group select { cursor: pointer; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--slate-800);
+      border-top: 1px solid rgba(138,154,91,.08);
+      padding: 3.5rem 0 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .footer-brand .nav-logo { margin-bottom: .75rem; }
+    .footer-brand p {
+      color: #9bac98;
+      font-size: .88rem;
+      max-width: 280px;
+    }
+    .footer-col h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--sage-300);
+      margin-bottom: 1.25rem;
+    }
+    .footer-col ul li { margin-bottom: .6rem; }
+    .footer-col ul li a {
+      color: #9bac98;
+      font-size: .88rem;
+      transition: var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--sage-400); }
+    .footer-bottom {
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(138,154,91,.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom p {
+      font-size: .82rem;
+      color: #7a8e78;
+    }
+    .footer-socials { display: flex; gap: .75rem; }
+    .footer-socials a {
+      width: 36px; height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(138,154,91,.1);
+      color: var(--sage-400);
+      transition: var(--transition);
+      font-size: .9rem;
+    }
+    .footer-socials a:hover {
+      background: var(--sage-500);
+      color: var(--slate-900);
+      transform: translateY(-2px);
+    }
+
+    /* ===== BACK TO TOP ===== */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--sage-500);
+      color: var(--slate-900);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 999;
+      box-shadow: var(--shadow-sm);
+    }
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    .back-to-top:hover {
+      background: var(--sage-400);
+      transform: translateY(-3px);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-links {
+        position: fixed;
+        top: 70px; left: 0; right: 0;
+        flex-direction: column;
+        background: rgba(26,36,33,.98);
+        backdrop-filter: blur(12px);
+        padding: 2rem;
+        gap: 1.5rem;
+        transform: translateY(-120%);
+        opacity: 0;
+        transition: var(--transition);
+        border-bottom: 1px solid rgba(138,154,91,.12);
+      }
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .nav-links a { font-size: 1.05rem; }
+      .nav-cta { width: 100%; text-align: center; }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        text-align: center;
+      }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .hero-btns { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-image-card { max-width: 360px; margin: 0 auto; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-features { grid-template-columns: 1fr; }
+
+      .services-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .testimonials-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+
+      section { padding: 3.5rem 0; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 1rem; }
+      .hero h1 { font-size: 2rem; }
+      .hero p { font-size: .95rem; }
+      .hero-stats { flex-direction: column; gap: 1rem; align-items: center; }
+      .service-card { padding: 1.5rem; }
+      .contact-form-card { padding: 1.5rem; }
+    }
+
+    /* ===== SCROLL ANIMATION ===== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav>
+    <div class="container">
+      <a href="#" class="nav-logo">
+        <i class="fa-solid fa-leaf"></i> G&amp;G Landscaping
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+        <a href="tel:+17057968324" class="nav-cta"><i class="fa-solid fa-phone"></i> 705-796-8324</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-text fade-up">
+          <div class="hero-badge">
+            <i class="fa-solid fa-circle-check"></i> Serving Barrie &amp; Surrounding Area
+          </div>
+          <h1>Transform Your <span>Outdoor Space</span> Into a Masterpiece</h1>
+          <p>
+            G&amp;G Landscaping brings professional design, premium materials,
+            and meticulous craftsmanship to every project across Barrie, Ontario.
+            From lush gardens to durable interlock — we build outdoor spaces you'll love.
+          </p>
+          <div class="hero-btns">
+            <a href="#contact" class="btn btn-primary">
+              <i class="fa-solid fa-calendar-check"></i> Get a Free Quote
+            </a>
+            <a href="#services" class="btn btn-outline">
+              <i class="fa-solid fa-chevron-down"></i> Our Services
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <h4>12+</h4>
+              <p>Years Experience</p>
+            </div>
+            <div class="hero-stat">
+              <h4>500+</h4>
+              <p>Projects Completed</p>
+            </div>
+            <div class="hero-stat">
+              <h4>98%</h4>
+              <p>Happy Clients</p>
+            </div>
+          </div>
+        </div>
+        <div class="hero-image fade-up">
+          <div class="hero-image-card">
+            <i class="fa-solid fa-tree placeholder-icon"></i>
+            <span class="placeholder-text">Beautiful landscapes — professionally designed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES SECTION ===== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="services-header fade-up">
+        <span class="section-label">What We Do</span>
+        <h2>Premium Landscaping Services</h2>
+        <p>
+          From foundational hardscaping to delicate garden design, our team delivers
+          results that elevate your property's beauty and value.
+        </p>
+      </div>
+      <div class="services-grid">
+
+        <!-- Card 1: Landscaping -->
+        <div class="service-card fade-up">
+          <div class="service-icon"><i class="fa-solid fa-mountain"></i></div>
+          <h3>Landscaping</h3>
+          <p>
+            Full-service landscape design and installation. We reshape terrain,
+            build retaining walls, and create outdoor environments that harmonize
+            with nature and your lifestyle.
+          </p>
+          <a href="#contact" class="service-link">
+            Learn more <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Card 2: Lawn Care -->
+        <div class="service-card fade-up">
+          <div class="service-icon"><i class="fa-solid fa-seedling"></i></div>
+          <h3>Lawn Care</h3>
+          <p>
+            Regular mowing, fertilization, weed control, aeration, and overseeding
+            programs tailored to Barrie's climate. Keep your lawn lush, green,
+            and healthy all season long.
+          </p>
+          <a href="#contact" class="service-link">
+            Learn more <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Card 3: Garden Design -->
+        <div class="service-card fade-up">
+          <div class="service-icon"><i class="fa-solid fa-leaf"></i></div>
+          <h3>Garden Design</h3>
+          <p>
+            Custom perennial and annual garden beds, native plant selection, shrub
+            installation, and ornamental features. We design gardens that bloom
+            from spring through fall.
+          </p>
+          <a href="#contact" class="service-link">
+            Learn more <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Card 4: Interlock -->
+        <div class="service-card fade-up">
+          <div class="service-icon"><i class="fa-solid fa-th-large"></i></div>
+          <h3>Interlock &amp; Hardscaping</h3>
+          <p>
+            Driveways, walkways, patios, and retaining walls using premium
+            interlocking pavers. Expert grading and base preparation ensure
+            long-lasting, frost-resistant results.
+          </p>
+          <a href="#contact" class="service-link">
+            Learn more <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Card 5: Sodding -->
+        <div class="service-card fade-up">
+          <div class="service-icon"><i class="fa-solid fa-border-all"></i></div>
+          <h3>Sodding &amp; Hydroseeding</h3>
+          <p>
+            Instant lawn establishment with premium sod, or cost-effective
+            hydroseeding for larger areas. We prepare the soil, lay the sod,
+            and nurture your new lawn to maturity.
+          </p>
+          <a href="#contact" class="service-link">
+            Learn more <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Card 6: Maintenance -->
+        <div class="service-card fade-up">
+          <div class="service-icon"><i class="fa-solid fa-broom"></i></div>
+          <h3>Property Maintenance</h3>
+          <p>
+            Ongoing grounds maintenance including pruning, mulching, seasonal
+            clean-ups, irrigation system checks, and snow removal. Keep your
+            property pristine year-round.
+          </p>
+          <a href="#contact" class="service-link">
+            Learn more <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-card fade-up">
+          <i class="fa-solid fa-people-group placeholder-icon"></i>
+          <span class="placeholder-text">Meet the G&amp;G team</span>
+        </div>
+        <div class="about-text fade-up">
+          <span class="section-label">About Us</span>
+          <h2>Barrie's Trusted Landscaping Partner Since 2012</h2>
+          <p>
+            G&amp;G Landscaping was founded on a simple belief: every outdoor space
+            deserves to be beautiful, functional, and built to last. Based in Barrie,
+            Ontario, we've spent over a decade transforming residential and commercial
+            properties across Simcoe County.
+          </p>
+          <p>
+            Our team brings together certified landscape designers, skilled masons,
+            and horticultural experts who take pride in their craft. We use only
+            top-grade materials, follow industry-best practices, and stand behind
+            every project with a satisfaction guarantee.
+          </p>
+          <div class="about-features">
+            <div class="about-feature">
+              <i class="fa-solid fa-check"></i> Licensed &amp; Insured
+            </div>
+            <div class="about-feature">
+              <i class="fa-solid fa-check"></i> Free Consultations
+            </div>
+            <div class="about-feature">
+              <i class="fa-solid fa-check"></i> Eco-Friendly Practices
+            </div>
+            <div class="about-feature">
+              <i class="fa-solid fa-check"></i> Seasonal Maintenance Plans
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS SECTION ===== -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="testimonials-header fade-up">
+        <span class="section-label">Testimonials</span>
+        <h2>What Our Clients Say</h2>
+        <p>Real feedback from homeowners and businesses across Barrie who trusted us with their outdoor spaces.</p>
+      </div>
+      <div class="testimonials-grid">
+
+        <div class="testimonial-card fade-up">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p>"G&amp;G transformed our backyard beyond anything we imagined. The interlock patio and garden beds are stunning. Professional team from start to finish."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SM</div>
+            <div class="testimonial-author-info">
+              <strong>Sarah M.</strong>
+              <span>Barrie, ON</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-up">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p>"We hired G&amp;G for full lawn restoration — sodding, grading, and irrigation. The crew was punctual, tidy, and the results are incredible. Highly recommend."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">JR</div>
+            <div class="testimonial-author-info">
+              <strong>James R.</strong>
+              <span>Springwater, ON</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-up">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p>"Our commercial property never looked better. G&amp;G handles all our landscape maintenance — pruning, mulching, seasonal clean-ups. Reliable and detail-oriented."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">LK</div>
+            <div class="testimonial-author-info">
+              <strong>Linda K.</strong>
+              <span>Barrie, ON</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info fade-up">
+          <span class="section-label">Get In Touch</span>
+          <h2>Let's Bring Your Vision to Life</h2>
+          <p>
+            Ready to start your project? Call us, send a message, or stop by
+            our Barrie office. We offer free on-site estimates and consultations.
+          </p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <h4>Phone</h4>
+                <a href="tel:+17057968324">705-796-8324</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <h4>Email</h4>
+                <a href="mailto:info@gglandscaping.ca">info@gglandscaping.ca</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <h4>Location</h4>
+                <p>Serving Barrie &amp; surrounding areas, Ontario</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fa-solid fa-clock"></i></div>
+              <div>
+                <h4>Hours</h4>
+                <p>Mon–Fri: 7:00 AM – 7:00 PM<br>Sat: 8:00 AM – 4:00 PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form-card fade-up">
+          <h3>Request a Free Quote</h3>
+          <p>Fill out the form and we'll get back to you within 24 hours.</p>
+          <form action="#" method="post" id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="705-xxx-xxxx">
+            </div>
+            <div class="form-group">
+              <label for="service">Service Interested In</label>
+              <select id="service" name="service">
+                <option value="">Select a service...</option>
+                <option value="landscaping">Landscaping</option>
+                <option value="lawn-care">Lawn Care</option>
+                <option value="garden-design">Garden Design</option>
+                <option value="interlock">Interlock &amp; Hardscaping</option>
+                <option value="sodding">Sodding &amp; Hydroseeding</option>
+                <option value="maintenance">Property Maintenance</option>
+                <option value="other">Other / Not Sure</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Project Details *</label>
+              <textarea id="message" name="message" placeholder="Tell us about your project..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+              <i class="fa-solid fa-paper-plane"></i> Send Request
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <i class="fa-solid fa-leaf"></i> G&amp;G Landscaping
+          </a>
+          <p>
+            Professional landscaping services in Barrie, Ontario. Creating beautiful
+            outdoor spaces for over a decade. Call us today for a free estimate.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Landscaping</a></li>
+            <li><a href="#services">Lawn Care</a></li>
+            <li><a href="#services">Garden Design</a></li>
+            <li><a href="#services">Interlock</a></li>
+            <li><a href="#services">Sodding</a></li>
+            <li><a href="#services">Maintenance</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+17057968324">705-796-8324</a></li>
+            <li><a href="mailto:info@gglandscaping.ca">info@gglandscaping.ca</a></li>
+            <li>Barrie, ON</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 G&amp;G Landscaping. All rights reserved. Barrie, Ontario.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-chevron-up"></i>
+  </button>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    (function() {
+      'use strict';
+
+      // --- Hamburger toggle ---
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        navLinks.classList.toggle('open');
+      });
+
+      // Close nav on link click (mobile)
+      navLinks.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          navLinks.classList.remove('open');
+        });
+      });
+
+      // --- Back to top button ---
+      const backBtn = document.getElementById('backToTop');
+
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 500) {
+          backBtn.classList.add('visible');
+        } else {
+          backBtn.classList.remove('visible');
+        }
+      });
+
+      backBtn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // --- Scroll fade-up animation (Intersection Observer) ---
+      const fadeEls = document.querySelectorAll('.fade-up');
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        }, {
+          threshold: 0.1,
+          rootMargin: '0px 0px -40px 0px'
+        });
+
+        fadeEls.forEach(function(el) {
+          observer.observe(el);
+        });
+      } else {
+        // Fallback: reveal everything immediately
+        fadeEls.forEach(function(el) {
+          el.classList.add('visible');
+        });
+      }
+
+      // --- Contact form submission (prevent default, show feedback) ---
+      const contactForm = document.getElementById('contactForm');
+
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const btn = contactForm.querySelector('button[type="submit"]');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+        btn.disabled = true;
+
+        // Simulate a send — in production, POST to a backend endpoint
+        setTimeout(function() {
+          btn.innerHTML = '<i class="fa-solid fa-check"></i> Message Sent!';
+          btn.style.background = '#6f8248';
+          btn.style.borderColor = '#6f8248';
+
+          setTimeout(function() {
+            contactForm.reset();
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+            btn.style.background = '';
+            btn.style.borderColor = '';
+          }, 3000);
+        }, 1500);
+      });
+
+      // --- Smooth scroll for anchor links (safari/polyfill) ---
+      document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          const target = document.querySelector(targetId);
+          if (target) {
+            e.preventDefault();
+            const navHeight = 70;
+            const top = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+            window.scrollTo({ top: top, behavior: 'smooth' });
+          }
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>
